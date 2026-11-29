@@ -37,6 +37,17 @@ Do not use a BSS138-style bidirectional level converter board. It is too slow fo
 
 **(b) One diode on the first LED.** Feed the 5 V pad of the first LED through one silicon diode (1N4001 or 1N4148, not a Schottky). That LED then runs at about 4.3 V and accepts 3.3 V data. Keep it next to the Pi as a spare that stays dark, and set `skip = 1` so spotglow sends it black and numbers your real LEDs from 1.
 
+### Diagram: the diode method
+
+![Wiring from the Pi to LED 0, LED 1, LED 2 and onwards](docs/wiring-diode.svg)
+
+- **LED 0** is the extra LED next to the Pi. Its 5 V pad is fed through the diode, its data-in comes from GPIO10 through the resistor, and it stays dark (`skip = 1`). Keep the wire from the Pi to it short.
+- **LED 1 onwards** are your real LEDs. Each takes 5 V and ground straight from the supply, and its data-in comes from the data-out of the LED before it. Every further LED is wired exactly like LED 1 and LED 2.
+- The Pi's ground, the supply's ground and every LED's ground are joined.
+- The arrows printed on a strip show the data direction. Keep them pointing away from the Pi all along the chain.
+
+With a 74AHCT125 instead, leave out LED 0 and the diode: the buffer goes between GPIO10 and the resistor, LED 1 is the first LED, and `skip` stays 0.
+
 ## Power
 
 A WS2812B draws about 60 mA at full white. 30 LEDs can ask for 1.8 A. Size your supply for the number of LEDs you have.

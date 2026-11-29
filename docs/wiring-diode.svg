@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 440" width="950" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Wiring from a Raspberry Pi to the first LED and onwards, diode method</title>
+  <desc id="d">A 5 V supply feeds a +5 V rail and a ground rail, with a 1000 microfarad capacitor across them. The Pi's ground (pin 6) joins the ground rail. GPIO10 (pin 19) goes through a 330 ohm resistor to DIN of LED 0. LED 0 takes its 5 V through a silicon diode and stays dark. DOUT of each LED goes to DIN of the next. LED 1, LED 2 and all later LEDs take 5 V and ground straight from the rails.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: #222; }
+      .b { font-weight: 600; }
+      .s { font-size: 12px; fill: #555; }
+      .box { fill: #f6f8fa; stroke: #333; stroke-width: 1.5; }
+      .led { fill: #fffbea; stroke: #333; stroke-width: 1.5; }
+      .v5 { stroke: #c0392b; stroke-width: 2.5; fill: none; }
+      .gnd { stroke: #333; stroke-width: 2.5; fill: none; }
+      .data { stroke: #1f6fb2; stroke-width: 2.5; fill: none; }
+      .part { fill: #fff; stroke: #333; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="950" height="440" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" class="b" style="font-size:15px">Raspberry Pi to the first LED and onwards (diode method)</text>
+
+  <!-- rails -->
+  <path class="v5" d="M55,110 V70 H925"/>
+  <path class="gnd" d="M55,340 V380 H925"/>
+  <text x="385" y="62" fill="#c0392b" class="b" style="fill:#c0392b">+5 V</text>
+  <text x="385" y="398" class="b">GND</text>
+
+  <!-- supply -->
+  <rect class="box" x="20" y="110" width="70" height="230" rx="4"/>
+  <text x="55" y="132" text-anchor="middle" class="b">+</text>
+  <text x="55" y="222" text-anchor="middle" class="b">5 V</text>
+  <text x="55" y="240" text-anchor="middle">supply</text>
+  <text x="55" y="330" text-anchor="middle" class="b">&#8722;</text>
+
+  <!-- bulk capacitor -->
+  <path class="v5" d="M130,70 V215"/>
+  <path class="gnd" d="M130,227 V380"/>
+  <path d="M114,215 H146 M114,227 H146" stroke="#333" stroke-width="3" fill="none"/>
+  <circle cx="130" cy="70" r="4" fill="#c0392b"/>
+  <circle cx="130" cy="380" r="4" fill="#333"/>
+  <text x="112" y="208" text-anchor="end" class="s">+</text>
+  <text x="154" y="219">1000 &#181;F</text>
+  <text x="154" y="235" class="s">at the LEDs</text>
+
+  <!-- Raspberry Pi -->
+  <rect class="box" x="230" y="150" width="130" height="140" rx="4"/>
+  <text x="295" y="176" text-anchor="middle" class="b">Raspberry Pi</text>
+  <text x="352" y="221" text-anchor="end">GPIO10</text>
+  <text x="352" y="237" text-anchor="end" class="s">header pin 19</text>
+  <text x="295" y="268" text-anchor="middle">GND</text>
+  <text x="295" y="283" text-anchor="middle" class="s">header pin 6</text>
+  <path class="gnd" d="M295,290 V380"/>
+  <circle cx="295" cy="380" r="4" fill="#333"/>
+
+  <!-- data: Pi, resistor, LED 0 -->
+  <path class="data" d="M360,225 H387"/>
+  <rect class="part" x="387" y="216" width="48" height="18" style="stroke:#1f6fb2;stroke-width:2"/>
+  <path class="data" d="M435,225 H478" marker-end="url(#arrow)"/>
+  <text x="411" y="208" text-anchor="middle">330 &#937;</text>
+  <text x="411" y="252" text-anchor="middle" class="s">3.3 V data</text>
+
+  <!-- LED 0 with its diode -->
+  <path class="v5" d="M530,70 V100 M530,122 V165"/>
+  <path d="M517,100 H543 L530,122 z" fill="#c0392b" stroke="#c0392b" stroke-width="1.5"/>
+  <path d="M517,122 H543" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="530" cy="70" r="4" fill="#c0392b"/>
+  <text x="552" y="108">1N4001 or 1N4148</text>
+  <text x="552" y="124" class="s">one silicon diode</text>
+  <text x="552" y="150" class="s">about 4.3 V</text>
+  <rect class="led" x="480" y="165" width="100" height="120" rx="6"/>
+  <text x="530" y="182" text-anchor="middle" class="s">5V</text>
+  <text x="530" y="205" text-anchor="middle" class="b">LED 0</text>
+  <text x="486" y="229" class="s">DIN</text>
+  <text x="574" y="229" text-anchor="end" class="s">DOUT</text>
+  <text x="530" y="253" text-anchor="middle" class="s">stays dark</text>
+  <text x="530" y="278" text-anchor="middle" class="s">GND</text>
+  <path class="gnd" d="M530,285 V380"/>
+  <circle cx="530" cy="380" r="4" fill="#333"/>
+
+  <!-- LED 1 -->
+  <path class="data" d="M580,225 H628" marker-end="url(#arrow)"/>
+  <text x="605" y="308" text-anchor="middle" class="s">5 V data</text>
+  <path d="M605,296 V232" stroke="#999" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+  <path class="v5" d="M680,70 V165"/>
+  <circle cx="680" cy="70" r="4" fill="#c0392b"/>
+  <rect class="led" x="630" y="165" width="100" height="120" rx="6"/>
+  <text x="680" y="182" text-anchor="middle" class="s">5V</text>
+  <text x="680" y="205" text-anchor="middle" class="b">LED 1</text>
+  <text x="636" y="229" class="s">DIN</text>
+  <text x="724" y="229" text-anchor="end" class="s">DOUT</text>
+  <text x="680" y="278" text-anchor="middle" class="s">GND</text>
+  <path class="gnd" d="M680,285 V380"/>
+  <circle cx="680" cy="380" r="4" fill="#333"/>
+
+  <!-- LED 2 -->
+  <path class="data" d="M730,225 H778" marker-end="url(#arrow)"/>
+  <path class="v5" d="M830,70 V165"/>
+  <circle cx="830" cy="70" r="4" fill="#c0392b"/>
+  <rect class="led" x="780" y="165" width="100" height="120" rx="6"/>
+  <text x="830" y="182" text-anchor="middle" class="s">5V</text>
+  <text x="830" y="205" text-anchor="middle" class="b">LED 2</text>
+  <text x="786" y="229" class="s">DIN</text>
+  <text x="874" y="229" text-anchor="end" class="s">DOUT</text>
+  <text x="830" y="278" text-anchor="middle" class="s">GND</text>
+  <path class="gnd" d="M830,285 V380"/>
+  <circle cx="830" cy="380" r="4" fill="#333"/>
+
+  <!-- onwards -->
+  <path class="data" d="M880,225 H928" marker-end="url(#arrow)"/>
+  <text x="906" y="252" text-anchor="middle" class="s">LED 3 &#8230;</text>
+
+  <!-- captions -->
+  <text x="530" y="408" text-anchor="middle" class="s">extra LED next to the Pi,</text>
+  <text x="530" y="424" text-anchor="middle" class="s">lifts the data to 5 V (skip = 1)</text>
+  <text x="755" y="408" text-anchor="middle" class="s">every further LED is wired the same: 5 V and GND</text>
+  <text x="755" y="424" text-anchor="middle" class="s">from the rails, DOUT to the next LED's DIN</text>
+</svg>
