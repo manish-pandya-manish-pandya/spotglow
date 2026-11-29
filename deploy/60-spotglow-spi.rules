@@ -1,0 +1,4 @@
+# Let members of the "spi" group use the SPI ports, so the spotglow service
+# does not have to run as root. (Raspberry Pi OS already does this; Ubuntu
+# leaves the ports to root.)
+SUBSYSTEM=="spidev", GROUP="spi", MODE="0660"

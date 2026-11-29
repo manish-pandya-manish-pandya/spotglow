@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spotglow</title>
+<style>
+  body { margin: 0; padding: 20px; background: #14110d; color: #e9dfc9; font: 16px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; color: #d8a94a; }
+  p { margin: 0 0 16px; color: #a89a7c; }
+  #chain { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .px { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3a3122; background: #000;
+        color: #fff; font: 13px system-ui, sans-serif; cursor: pointer; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+  .px.on { outline: 2px solid #e9dfc9; outline-offset: 2px; }
+  button.act { background: #2a2216; color: #e9dfc9; border: 1px solid #d8a94a; border-radius: 8px;
+               padding: 10px 18px; font-size: 15px; margin: 0 8px 8px 0; cursor: pointer; }
+  #status { margin-top: 12px; color: #a89a7c; }
+  #status b { color: #e9dfc9; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>spotglow</h1>
+<p>Each circle is one LED, in wiring order. Tap one to put it in focus.</p>
+<div id="chain"></div>
+<button class="act" data-do="clear">Resting glow</button>
+<button class="act" data-do="off">Off</button>
+<button class="act" data-do="test" data-pattern="sweep">Test: sweep</button>
+<button class="act" data-do="test" data-pattern="rgb">Test: colours</button>
+<div id="status"></div>
+<script>
+(function () {
+  var chain = document.getElementById("chain"), status = document.getElementById("status"), made = 0;
+  function post(path, body) {
+    return fetch(path, { method: "POST", body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json(); }).then(show);
+  }
+  function show(s) {
+    if (s.error) { status.textContent = s.error; return; }
+    if (made !== s.count) {
+      chain.textContent = "";
+      for (var i = 1; i <= s.count; i++) {
+        var b = document.createElement("button");
+        b.className = "px"; b.textContent = i; b.dataset.n = i;
+        chain.appendChild(b);
+      }
+      made = s.count;
+    }
+    for (var j = 0; j < s.count; j++) {
+      var el = chain.children[j];
+      el.style.background = s.pixels[j];
+      el.style.boxShadow = "0 0 18px 2px " + s.pixels[j];
+      el.classList.toggle("on", s.focus.indexOf(j + 1) >= 0);
+    }
+    status.innerHTML = "Mode <b>" + s.mode + "</b>" + (s.quiet ? " (quiet hours)" : "") +
+      ", about <b>" + s.milliamps + " mA</b>" +
+      (s.limited ? " (held down to the " + s.max_milliamps + " mA limit)" : "") +
+      (s.skip ? ", plus " + s.skip + " dark LED" + (s.skip > 1 ? "s" : "") + " at the start" : "");
+  }
+  chain.addEventListener("click", function (e) {
+    var n = +e.target.dataset.n;
+    if (n) post("/api/focus", { pixels: [n] });
+  });
+  document.addEventListener("click", function (e) {
+    var d = e.target.dataset;
+    if (d.do === "test") post("/api/test", { pattern: d.pattern });
+    else if (d.do) post("/api/" + d.do);
+  });
+  function poll() {
+    fetch("/api/state").then(function (r) { return r.json(); }).then(show)
+      .catch(function () { status.textContent = "The service is not answering."; });
+  }
+  setInterval(poll, 150);
+  poll();
+})();
+</script>
+</body>
+</html>

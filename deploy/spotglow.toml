@@ -1,0 +1,38 @@
+# Settings for spotglow. Every line is optional: what you leave out keeps the
+# value shown here. Restart the service after a change:
+#   sudo systemctl restart spotglow
+
+[strip]
+count = 30              # LEDs you address, numbered from 1 in wiring order
+skip = 0                # extra LEDs before them, kept dark (1 if the first
+                        # LED is only there to lift the signal to 5 V)
+order = "GRB"           # colour order of the chip; WS2812B is GRB
+driver = "spi"          # "sim" runs without LEDs
+device = "/dev/spidev0.0"
+max_milliamps = 500     # the lights are scaled down rather than exceed this
+startup = "sweep"       # a running dot when the service starts: "sweep", "rgb" or "none"
+
+[server]
+host = "127.0.0.1"      # "0.0.0.0" to allow other machines on your network
+port = 8765
+cors = "*"              # which web pages may call the API; "" for none
+
+[scene]
+fade_ms = 700           # how long a change takes
+
+[scene.rest]            # when nothing is in focus
+color = "#d8a94a"
+level = 0.10            # 0 to 1, as a share of full power
+
+[scene.focus]           # the chosen LED
+color = "#ffd27a"
+level = 1.0
+pulse = 0.12            # how deep it "breathes": 0 for a steady light
+pulse_seconds = 4.0
+
+[scene.dim]             # the other LEDs while one is in focus (rest colour)
+level = 0.02
+
+[quiet]                 # no resting glow between these times; focus still works
+from = ""               # for example "23:00"
+to = ""                 # for example "06:30"

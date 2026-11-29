@@ -1,0 +1,23 @@
+[Unit]
+Description=spotglow: highlight lights on a WS2812B chain
+Documentation=file:///opt/spotglow/README.md
+After=local-fs.target
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=/opt/spotglow PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m spotglow serve --config /etc/spotglow.toml
+Restart=on-failure
+RestartSec=3
+
+# Runs as a throwaway user whose only privilege is the SPI port.
+DynamicUser=yes
+SupplementaryGroups=spi
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
