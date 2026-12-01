@@ -15,7 +15,7 @@ spotglow runs on a Raspberry Pi and drives a chain of WS2812B LEDs from the SPI 
 
 - Data: GPIO10 (SPI0 MOSI, header pin 19) to the data-in of the first LED, through a 330 ohm resistor. Put the resistor close to the first LED.
 - Ground: connect the Pi's ground (for example header pin 6) to the LED supply ground.
-- Power: the LEDs take 5 V from their own supply, not from the Pi's header.
+- Power: the LEDs take 5 V from their own supply, not from the Pi's header. (For a small, dim set there is an exception: see "A USB-C cable as the link" below.)
 - Put a 1000 uF capacitor across 5 V and ground at the LEDs.
 
 The SPI clock and chip-select pins are not used.
@@ -47,6 +47,32 @@ Do not use a BSS138-style bidirectional level converter board. It is too slow fo
 - The arrows printed on a strip show the data direction. Keep them pointing away from the Pi all along the chain.
 
 With a 74AHCT125 instead, leave out LED 0 and the diode: the buffer goes between GPIO10 and the resistor, LED 1 is the first LED, and `skip` stays 0.
+
+### A USB-C cable as the link
+
+When the LEDs sit a little way from the Pi, an ordinary USB-C to USB-C cable can carry 5 V, ground and the data between two sockets you wire yourself. This is not USB: the sockets only borrow the cable.
+
+![A USB-C socket at the Pi and another at the LEDs, joined by a USB-C cable](docs/wiring-usb-c.svg)
+
+| Signal | Socket pins | Note |
+|---|---|---|
+| 5 V | VBUS (A4, A9, B4, B9) | every USB-C cable carries 3 A here |
+| Ground | GND (A1, A12, B1, B12) | |
+| LED data | D+ (A6 and B6, joined) | joined, so the plug works either way up |
+| Data return | D- (A7 and B7, joined), tied to ground at both ends | D+ and D- are a twisted pair, which keeps the data clean |
+| CC1, CC2 | not connected | see the cautions |
+
+- **Sockets.** Use a breakout that brings out D+ and D- (16-pin or 24-pin parts, or a board with V, D-, D+ and G pads). The common 6-pin "power only" sockets have no data pins. On a board you have not used before, check with a meter that the D+ pad reaches the plug's data pin with the cable both ways up.
+- **Lift the data before the cable.** Put LED 0 and its diode, or the 74AHCT125, at the Pi end, followed by about 100 ohm. The cable then carries a 5 V signal. The Pi's own 3.3 V is too weak to send down a cable to an LED at the far end.
+- **Length.** Up to about 2 m (6 ft) works with the diode method. For longer runs use the 74AHCT125.
+- **Power from the Pi's header.** The diagram takes 5 V from header pin 2 (pin 4 is the same rail). That suits a few dozen LEDs at low brightness: keep `max_milliamps` at 500 or less, and make sure the Pi's own supply has that much to spare. For more light, feed the 5 V rail at the LEDs from its own supply instead, and still join the grounds.
+- **Capacitor.** Use about 220 uF at the LEDs, not 1000 uF. A large capacitor plugged into a running Pi pulls its 5 V rail down for a moment and can restart it. Better still, plug the cable in before you power the Pi.
+
+Cautions, because the sockets look like USB and are not:
+
+- Put a resettable fuse of about 1 A in the 5 V wire at the Pi. The socket is live whenever the Pi is on, and a cable makes a short circuit easy.
+- Leave CC1 and CC2 unconnected. A USB-C charger only switches its 5 V on when it sees a resistor on CC, so the LED end stays dead if someone plugs it into a charger. It also means cables with a marker chip do not load the data wire.
+- Label both sockets. A phone or laptop plugged into the Pi's socket would get 5 V pulses on its D+ pin, which can damage it.
 
 ## Power
 

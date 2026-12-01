@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 470" width="1010" height="470" role="img" aria-labelledby="t d">
+  <title id="t">A USB-C cable as the link between the Raspberry Pi and the LEDs</title>
+  <desc id="d">At the Pi: 5 V from header pin 2 goes through a 1 amp resettable fuse to the VBUS pin of a USB-C socket. GPIO10 (pin 19) goes through a 330 ohm resistor to DIN of LED 0, which takes its 5 V through a silicon diode and stays dark. DOUT of LED 0 goes through a 100 ohm resistor to the D+ pin of the socket. The D- pin and the GND pin of the socket are joined to the Pi's ground (pin 6). CC1 and CC2 are not connected. An ordinary USB-C to USB-C cable joins that socket to a second one at the LEDs. There, VBUS feeds the 5 V rail, GND feeds the ground rail, D- is joined to ground, a 220 microfarad capacitor sits across the rails, and D+ goes to DIN of LED 1, whose DOUT goes on to LED 2 and the rest.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: #222; }
+      .b { font-weight: 600; }
+      .s { font-size: 12px; fill: #555; }
+      .box { fill: #f6f8fa; stroke: #333; stroke-width: 1.5; }
+      .sock { fill: #eef2f7; stroke: #333; stroke-width: 1.5; }
+      .led { fill: #fffbea; stroke: #333; stroke-width: 1.5; }
+      .v5 { stroke: #c0392b; stroke-width: 2.5; fill: none; }
+      .gnd { stroke: #333; stroke-width: 2.5; fill: none; }
+      .data { stroke: #1f6fb2; stroke-width: 2.5; fill: none; }
+      .part { fill: #fff; stroke: #333; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1010" height="470" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" class="b" style="font-size:15px">A USB-C cable as the link (power from the Pi's header, diode method)</text>
+
+  <!-- Raspberry Pi -->
+  <rect class="box" x="20" y="80" width="120" height="290" rx="4"/>
+  <text x="80" y="230" text-anchor="middle" class="b">Raspberry</text>
+  <text x="80" y="247" text-anchor="middle" class="b">Pi</text>
+  <text x="132" y="114" text-anchor="end">5 V</text>
+  <text x="132" y="129" text-anchor="end" class="s">pin 2</text>
+  <text x="132" y="189" text-anchor="end">GPIO10</text>
+  <text x="132" y="204" text-anchor="end" class="s">pin 19</text>
+  <text x="132" y="334" text-anchor="end">GND</text>
+  <text x="132" y="349" text-anchor="end" class="s">pin 6</text>
+
+  <!-- 5 V: fuse, then on to VBUS, with a branch to LED 0's diode -->
+  <path class="v5" d="M140,110 H170 M218,110 H470"/>
+  <rect class="part" x="170" y="101" width="48" height="18" style="stroke:#c0392b;stroke-width:2"/>
+  <text x="194" y="93" text-anchor="middle">fuse, 1 A</text>
+  <text x="194" y="134" text-anchor="middle" class="s">resettable</text>
+  <circle cx="305" cy="110" r="4" fill="#c0392b"/>
+  <path class="v5" d="M305,110 V122 M305,144 V155"/>
+  <path d="M292,122 H318 L305,144 z" fill="#c0392b" stroke="#c0392b" stroke-width="1.5"/>
+  <path d="M292,144 H318" stroke="#c0392b" stroke-width="3"/>
+  <text x="326" y="132">1N4001</text>
+  <text x="326" y="147" class="s">or 1N4148</text>
+
+  <!-- data: Pi, 330 ohm, LED 0, 100 ohm, D+ -->
+  <path class="data" d="M140,185 H165"/>
+  <rect class="part" x="165" y="176" width="44" height="18" style="stroke:#1f6fb2;stroke-width:2"/>
+  <path class="data" d="M209,185 H253" marker-end="url(#arrow)"/>
+  <text x="187" y="168" text-anchor="middle">330 &#937;</text>
+  <rect class="led" x="255" y="155" width="100" height="100" rx="6"/>
+  <text x="305" y="172" text-anchor="middle" class="s">5V</text>
+  <text x="305" y="196" text-anchor="middle" class="b">LED 0</text>
+  <text x="261" y="216" class="s">DIN</text>
+  <text x="349" y="216" text-anchor="end" class="s">DOUT</text>
+  <text x="305" y="232" text-anchor="middle" class="s">stays dark</text>
+  <text x="305" y="249" text-anchor="middle" class="s">GND</text>
+  <path class="gnd" d="M305,255 V330"/>
+  <circle cx="305" cy="330" r="4" fill="#333"/>
+  <path class="data" d="M355,185 H378"/>
+  <rect class="part" x="378" y="176" width="44" height="18" style="stroke:#1f6fb2;stroke-width:2"/>
+  <path class="data" d="M422,185 H468" marker-end="url(#arrow)"/>
+  <text x="400" y="168" text-anchor="middle">100 &#937;</text>
+
+  <!-- ground at the Pi end, with D- joined to it -->
+  <path class="gnd" d="M140,330 H470"/>
+  <path class="gnd" d="M470,250 H445 V330"/>
+  <circle cx="445" cy="330" r="4" fill="#333"/>
+
+  <!-- socket at the Pi -->
+  <rect class="sock" x="470" y="80" width="90" height="290" rx="10"/>
+  <text x="515" y="72" text-anchor="middle" class="b">USB-C socket</text>
+  <text x="478" y="114">VBUS</text>
+  <text x="478" y="189">D+</text>
+  <text x="478" y="254">D&#8722;</text>
+  <text x="478" y="334">GND</text>
+  <text x="515" y="145" text-anchor="middle" class="s">CC1, CC2:</text>
+  <text x="515" y="160" text-anchor="middle" class="s">no connection</text>
+
+  <!-- the cable -->
+  <rect x="560" y="205" width="100" height="40" rx="12" fill="#d9dde3" stroke="#333" stroke-width="1.5"/>
+  <text x="610" y="230" text-anchor="middle" class="b">cable</text>
+  <text x="610" y="265" text-anchor="middle" class="s">USB-C to USB-C,</text>
+  <text x="610" y="280" text-anchor="middle" class="s">up to about 2 m</text>
+
+  <!-- socket at the LEDs -->
+  <rect class="sock" x="660" y="80" width="90" height="290" rx="10"/>
+  <text x="705" y="72" text-anchor="middle" class="b">USB-C socket</text>
+  <text x="742" y="114" text-anchor="end">VBUS</text>
+  <text x="742" y="189" text-anchor="end">D+</text>
+  <text x="742" y="254" text-anchor="end">D&#8722;</text>
+  <text x="742" y="334" text-anchor="end">GND</text>
+  <text x="705" y="145" text-anchor="middle" class="s">CC1, CC2:</text>
+  <text x="705" y="160" text-anchor="middle" class="s">no connection</text>
+
+  <!-- at the LEDs: rails, capacitor, D- to ground, LED 1 and LED 2 -->
+  <path class="v5" d="M750,110 H990"/>
+  <path class="gnd" d="M750,330 H990"/>
+  <path class="gnd" d="M750,250 H772 V330"/>
+  <circle cx="772" cy="330" r="4" fill="#333"/>
+  <text x="870" y="100" class="b" style="fill:#c0392b">+5 V</text>
+  <text x="870" y="350" class="b">GND</text>
+  <path class="v5" d="M800,110 V270"/>
+  <path class="gnd" d="M800,282 V330"/>
+  <path d="M786,270 H814 M786,282 H814" stroke="#333" stroke-width="3" fill="none"/>
+  <circle cx="800" cy="110" r="4" fill="#c0392b"/>
+  <circle cx="800" cy="330" r="4" fill="#333"/>
+  <text x="783" y="264" text-anchor="end" class="s">+</text>
+  <text x="800" y="302" text-anchor="middle" class="s" dx="34">220 &#181;F</text>
+
+  <path class="data" d="M750,185 H786 M814,185 H838" marker-end="url(#arrow)"/>
+  <path class="data" d="M786,185 H814" stroke-dasharray="4 3"/>
+  <path class="v5" d="M875,110 V155"/>
+  <circle cx="875" cy="110" r="4" fill="#c0392b"/>
+  <rect class="led" x="840" y="155" width="70" height="80" rx="6"/>
+  <text x="875" y="172" text-anchor="middle" class="s">5V</text>
+  <text x="875" y="196" text-anchor="middle" class="b">LED 1</text>
+  <text x="875" y="229" text-anchor="middle" class="s">GND</text>
+  <path class="gnd" d="M875,235 V330"/>
+  <circle cx="875" cy="330" r="4" fill="#333"/>
+
+  <path class="data" d="M910,185 H928" marker-end="url(#arrow)"/>
+  <path class="v5" d="M960,110 V155"/>
+  <circle cx="960" cy="110" r="4" fill="#c0392b"/>
+  <rect class="led" x="930" y="155" width="60" height="80" rx="6"/>
+  <text x="960" y="172" text-anchor="middle" class="s">5V</text>
+  <text x="960" y="196" text-anchor="middle" class="b">LED 2</text>
+  <text x="960" y="229" text-anchor="middle" class="s">GND</text>
+  <path class="gnd" d="M960,235 V330"/>
+  <circle cx="960" cy="330" r="4" fill="#333"/>
+  <path class="data" d="M990,185 H1002" marker-end="url(#arrow)"/>
+
+  <!-- captions -->
+  <path d="M20,395 H560" stroke="#999" stroke-width="1"/>
+  <text x="290" y="415" text-anchor="middle" class="b">at the Pi</text>
+  <text x="290" y="433" text-anchor="middle" class="s">LED 0 lifts the data to 5 V before the cable (skip = 1)</text>
+  <text x="290" y="449" text-anchor="middle" class="s">the socket's D&#8722; pin is joined to ground</text>
+  <path d="M660,395 H990" stroke="#999" stroke-width="1"/>
+  <text x="825" y="415" text-anchor="middle" class="b">at the LEDs</text>
+  <text x="825" y="433" text-anchor="middle" class="s">D&#8722; joined to ground here too;</text>
+  <text x="825" y="449" text-anchor="middle" class="s">the rest is wired as in the first diagram</text>
+</svg>
