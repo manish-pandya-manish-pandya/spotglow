@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" width="1100" height="850" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Solder points on the underside of a Raspberry Pi 4 B</title>
+<desc id="d">The board is turned over with the GPIO header at the top, the USB and Ethernet sockets on the left and the SD card slot on the right. On the header's outer row, counting from the SD card end, pin 2 and pin 4 are 5 V and pin 6 is ground. Pin 19, GPIO10, is the tenth pad of the inner row, with ground on pin 20 beside it. Pins 1 and 17 are 3.3 V.</desc>
+<rect width="1100" height="850" fill="#ffffff"/>
+<text x="40" y="38" font-size="24" font-weight="bold" fill="#111">Raspberry Pi 4 B, UNDERSIDE (the solder side)</text>
+<text x="40" y="62" font-size="15" fill="#333">Board turned over, GPIO header edge at the top. USB and Ethernet sockets on the LEFT, SD card slot on the RIGHT.</text>
+<rect x="120" y="190" width="765" height="504" rx="27" fill="#256d43" stroke="#123" stroke-width="2"/>
+<circle cx="853.5" cy="662.5" r="24" fill="#c9b458"/><circle cx="853.5" cy="662.5" r="12" fill="#fff"/>
+<circle cx="331.5" cy="662.5" r="24" fill="#c9b458"/><circle cx="331.5" cy="662.5" r="12" fill="#fff"/>
+<circle cx="853.5" cy="221.5" r="24" fill="#c9b458"/><circle cx="853.5" cy="221.5" r="12" fill="#fff"/>
+<circle cx="331.5" cy="221.5" r="24" fill="#c9b458"/><circle cx="331.5" cy="221.5" r="12" fill="#fff"/>
+<rect x="98" y="210.25" width="179.5" height="144" fill="#9aa5ad" stroke="#555" stroke-dasharray="6 4"/>
+<text x="187.75" y="280.25" font-size="15" fill="#111" text-anchor="middle">Ethernet socket</text>
+<text x="187.75" y="297.25" font-size="12" fill="#111" text-anchor="middle">(on the other face)</text>
+<rect x="98" y="390.25" width="179.5" height="121.5" fill="#9aa5ad" stroke="#555" stroke-dasharray="6 4"/>
+<text x="187.75" y="449" font-size="15" fill="#111" text-anchor="middle">USB 3 socket</text>
+<text x="187.75" y="466" font-size="12" fill="#111" text-anchor="middle">(on the other face)</text>
+<rect x="98" y="552.25" width="179.5" height="121.5" fill="#9aa5ad" stroke="#555" stroke-dasharray="6 4"/>
+<text x="187.75" y="611" font-size="15" fill="#111" text-anchor="middle">USB 2 socket</text>
+<text x="187.75" y="628" font-size="12" fill="#111" text-anchor="middle">(on the other face)</text>
+<rect x="763.5" y="379" width="139.5" height="126" fill="#c8ccd0" stroke="#444" stroke-width="2"/>
+<text x="827.25" y="447" font-size="15" fill="#111" text-anchor="middle">SD card slot</text>
+<text x="612.5" y="678" font-size="14" fill="#fff" text-anchor="middle">USB-C power and HDMI sockets: along this edge, on the other face</text>
+<rect x="362.33" y="197.07" width="460.34" height="48.86" rx="6" fill="#1a4d30" stroke="#0d2a1a"/>
+<rect x="801.67" y="224.93" width="16" height="16" fill="#f77f00" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="809.67" cy="210.07" r="8" fill="#d62828" stroke="#fff" stroke-width="3"/>
+<circle cx="786.81" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="786.81" cy="210.07" r="8" fill="#d62828" stroke="#fff" stroke-width="3"/>
+<circle cx="763.95" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="763.95" cy="210.07" r="8" fill="#111111" stroke="#fff" stroke-width="3"/>
+<circle cx="741.09" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="741.09" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="718.23" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="718.23" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="695.37" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="695.37" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="672.51" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="672.51" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="649.65" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="649.65" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="626.79" cy="232.93" r="8" fill="#f77f00" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="626.79" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="603.93" cy="232.93" r="8" fill="#ffd60a" stroke="#fff" stroke-width="3"/>
+<circle cx="603.93" cy="210.07" r="8" fill="#111111" stroke="#fff" stroke-width="3"/>
+<circle cx="581.07" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="581.07" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="558.21" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="558.21" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="535.35" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="535.35" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="512.49" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="512.49" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="489.63" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="489.63" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="466.77" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="466.77" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="443.91" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="443.91" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="421.05" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="421.05" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="398.19" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="398.19" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="375.33" cy="232.93" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<circle cx="375.33" cy="210.07" r="8" fill="#d9c58a" stroke="#6b5b1e" stroke-width="1"/>
+<polyline points="786.81,201.07 786.81,92" fill="none" stroke="#d62828" stroke-width="2"/>
+<text x="792.81" y="90" font-size="17" font-weight="bold" fill="#d62828" text-anchor="end">pin 4: 5 V  (use this one)</text>
+<polyline points="763.95,201.07 763.95,122" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="757.95" y="126" font-size="17" font-weight="bold" fill="#111111" text-anchor="end">pin 6: ground</text>
+<polyline points="809.67,201.07 809.67,150 829.67,132" fill="none" stroke="#d62828" stroke-width="2"/>
+<text x="835.67" y="130" font-size="17" font-weight="bold" fill="#d62828" text-anchor="start">pin 2: 5 V (same rail)</text>
+<polyline points="603.93,201.07 603.93,160" fill="none" stroke="#111111" stroke-width="2"/>
+<text x="597.93" y="164" font-size="17" font-weight="bold" fill="#111111" text-anchor="end">pin 20: ground, beside the data pin</text>
+<polyline points="603.93,241.93 603.93,322" fill="none" stroke="#ffd60a" stroke-width="2"/>
+<text x="603.93" y="346" font-size="19" font-weight="bold" fill="#ffd60a" text-anchor="middle">pin 19: GPIO10 (SPI MOSI) = LED data</text>
+<polyline points="626.79,241.93 626.79,268 634.79,276" fill="none" stroke="#f77f00" stroke-width="2"/>
+<text x="638.79" y="282" font-size="14" font-weight="bold" fill="#f77f00" text-anchor="start">pin 17: 3.3 V, keep solder off</text>
+<polyline points="818.67,236.93 900,276" fill="none" stroke="#f77f00" stroke-width="2"/>
+<text x="905" y="281" font-size="15" font-weight="bold" fill="#f77f00" text-anchor="start">pin 1: 3.3 V</text>
+<text x="905" y="299" font-size="14" fill="#f77f00" text-anchor="start">(square pad)</text>
+<text x="592" y="284.93" font-size="13" fill="#fff" text-anchor="end">outer row, at the board's edge: even pins</text>
+<text x="592" y="302.93" font-size="13" fill="#fff" text-anchor="end">inner row: odd pins</text>
+<text x="375.33" y="262.93" font-size="12" fill="#fff" text-anchor="middle">40/39</text>
+<text x="809.67" y="262.93" font-size="12" fill="#fff" text-anchor="middle">2/1</text>
+<text x="40" y="728" font-size="15" font-weight="bold" fill="#111" text-anchor="start">5 V: pin 4 (or pin 2).   Ground: pin 6.   LED data: pin 19 (GPIO10).   Pin 20, directly beside pin 19, is also ground.</text>
+<text x="40" y="754" font-size="15" fill="#111" text-anchor="start">Counting from the SD-card end: pins 2, 4 and 6 are the 1st, 2nd and 3rd pads of the outer row. Pins 19 and 20 are the 10th pair.</text>
+<text x="40" y="780" font-size="15" fill="#111" text-anchor="start">Check with a meter before soldering. Pi off: pin 20 to pin 6 reads 0 ohms. Pi on: pin 4 to pin 6 reads about 5 V, pin 1 to pin 6 reads 3.3 V.</text>
+<text x="40" y="806" font-size="15" fill="#111" text-anchor="start">A solder bridge from 5 V to any neighbour damages the Pi: pin 4 sits between pin 2 (5 V) and pin 6 (ground), across from pin 3 (a GPIO).</text>
+<text x="40" y="832" font-size="15" fill="#111" text-anchor="start">Pins 2 and 4 are the board's 5 V input rail, fed by the USB-C socket. The Pi makes no 5 V of its own; its regulators only step 5 V down.</text>
+</svg>

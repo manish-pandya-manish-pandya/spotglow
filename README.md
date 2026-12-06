@@ -2,7 +2,7 @@
 
 spotglow runs on a Raspberry Pi and drives a chain of WS2812B LEDs from the SPI port. At rest, all the LEDs glow softly. When you ask for one (or several), those LEDs go bright and the rest dim. Changes fade. It has an HTTP JSON API, a test web page, a current limiter, quiet hours and a command line. It uses only the Python standard library.
 
-**Status:** early. The test suite passes, and the service runs on a Raspberry Pi 4 under Ubuntu 26.04: it opens the SPI port, sends frames, and is driven by a web page on the same Pi. It has not yet been watched driving real LEDs, so the wiring and timing notes come from the WS2812B datasheet and the documentation of the rpi_ws281x project. Expect that to change soon.
+**Status:** early. The test suite passes, and the service runs on a Raspberry Pi 4 under Ubuntu 26.04: it opens the SPI port, sends frames, and is driven by a web page on the same Pi. It has driven a real WS2812B strip there, and every control on the test page worked. The wiring and timing notes started from the WS2812B datasheet and the documentation of the rpi_ws281x project, and not every wiring option below has been tried.
 
 ## What you need
 
@@ -73,6 +73,25 @@ Cautions, because the sockets look like USB and are not:
 - Put a resettable fuse of about 1 A in the 5 V wire at the Pi. The socket is live whenever the Pi is on, and a cable makes a short circuit easy.
 - Leave CC1 and CC2 unconnected. A USB-C charger only switches its 5 V on when it sees a resistor on CC, so the LED end stays dead if someone plugs it into a charger. It also means cables with a marker chip do not load the data wire.
 - Label both sockets. A phone or laptop plugged into the Pi's socket would get 5 V pulses on its D+ pin, which can damage it.
+
+### Soldering to the underside of the Pi
+
+When the top of the header is taken (by a display's power leads or a HAT, say), the wires can be soldered to the header's joints on the underside of the board. The drawing shows a Raspberry Pi 4 B; the 40-pin header is laid out the same way on other models.
+
+![The underside of a Raspberry Pi 4 B, with the solder points for 5 V, ground and GPIO10 marked](docs/wiring-pi4-underside.svg)
+
+Turn the board over with the header edge away from you. The SD card slot is then on the right, and the pins count from that end.
+
+| Wire | Pin | Pad |
+|---|---|---|
+| 5 V | 4 (or 2) | outer row, 2nd from the SD card end (pin 2 is the 1st) |
+| Ground | 6 | outer row, 3rd from the SD card end |
+| Data, GPIO10 | 19 | inner row, 10th from the SD card end |
+
+- Pin 20, directly beside pin 19, is also ground. Use it if you want a ground wire next to the data wire.
+- Pins 2 and 4 are the board's 5 V input rail, fed by the USB-C socket. The Pi makes no 5 V of its own; its regulators only step 5 V down. Whatever the LEDs draw here comes from the Pi's supply, so this suits a small, dim set only (see "Power").
+- Check with a meter first. With the Pi off, pin 20 to pin 6 reads 0 ohms. With it on, pin 4 to pin 6 reads about 5 V and pin 1 to pin 6 reads 3.3 V.
+- A solder bridge from 5 V to a neighbouring pad damages the Pi. Pin 4 sits between pin 2 (5 V) and pin 6 (ground), across from pin 3 (a GPIO). Pins 1 and 17 are 3.3 V.
 
 ## Power
 
