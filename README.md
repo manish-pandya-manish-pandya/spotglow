@@ -2,7 +2,7 @@
 
 spotglow runs on a Raspberry Pi and drives a chain of WS2812B LEDs from the SPI port. At rest, all the LEDs glow softly. When you ask for one (or several), those LEDs go bright and the rest dim. Changes fade. It has an HTTP JSON API, a test web page, a current limiter, quiet hours and a command line. It uses only the Python standard library.
 
-**Status:** early. The test suite passes, and the service runs on a Raspberry Pi 4 under Ubuntu 26.04: it opens the SPI port, sends frames, and is driven by a web page on the same Pi. It has driven a real WS2812B strip there, and every control on the test page worked. The wiring and timing notes started from the WS2812B datasheet and the documentation of the rpi_ws281x project, and not every wiring option below has been tried.
+**Status:** early. The test suite passes, and the service runs on a Raspberry Pi 4 under Ubuntu 26.04: it opens the SPI port, sends frames, and is driven by a web page on the same Pi. It has been tried there with real LEDs: a chain of 30 WS2812B plus a spare first LED fed through one diode, joined to the Pi by a USB-C cable, both as described under "Wiring". Every control on the test page worked, including all 30 LED buttons. The 74AHCT125 buffer and longer chains have not been tried. The wiring and timing notes started from the WS2812B datasheet and the documentation of the rpi_ws281x project.
 
 ## What you need
 
@@ -35,7 +35,7 @@ The Pi's pins give 3.3 V. A WS2812B running on 5 V wants at least 3.5 V (0.7 tim
 
 Do not use a BSS138-style bidirectional level converter board. It is too slow for this signal.
 
-**(b) One diode on the first LED.** Feed the 5 V pad of the first LED through one silicon diode (1N4001 or 1N4148, not a Schottky). That LED then runs at about 4.3 V and accepts 3.3 V data. Keep it next to the Pi as a spare that stays dark, and set `skip = 1` so spotglow sends it black and numbers your real LEDs from 1.
+**(b) One diode on the first LED.** Feed the 5 V pad of the first LED through one silicon diode (1N4001 or 1N4148, not a Schottky). That LED then runs at about 4.3 V and accepts 3.3 V data. (The 30-LED test used an RL206G, a 2 A rectifier, and it worked.) Keep it next to the Pi as a spare that stays dark, and set `skip = 1` so spotglow sends it black and numbers your real LEDs from 1.
 
 ### Diagram: the diode method
 
@@ -71,7 +71,7 @@ When the LEDs sit a little way from the Pi, an ordinary USB-C to USB-C cable can
 Cautions, because the sockets look like USB and are not:
 
 - Put a resettable fuse of about 1 A in the 5 V wire at the Pi. The socket is live whenever the Pi is on, and a cable makes a short circuit easy.
-- Leave CC1 and CC2 unconnected. A USB-C charger only switches its 5 V on when it sees a resistor on CC, so the LED end stays dead if someone plugs it into a charger. It also means cables with a marker chip do not load the data wire.
+- Leave CC1 and CC2 unconnected. A USB-C charger only switches its 5 V on when it sees a resistor on CC, so the LED end stays dead if someone plugs it into a charger. It also means cables with a marker chip do not load the data wire. Both were tried: 30 LEDs ran through an Apple USB-C charge cable, and a USB-C PD charger plugged into the LED end's socket put no voltage on the LEDs.
 - Label both sockets. A phone or laptop plugged into the Pi's socket would get 5 V pulses on its D+ pin, which can damage it.
 
 ### Soldering to the underside of the Pi
