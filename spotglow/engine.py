@@ -115,11 +115,12 @@ def _rgb(t, n):
 
 
 class Engine:
-    def __init__(self, count, driver, scene=None, *, skip=0, order="GRB",
+    def __init__(self, count, driver, scene=None, *, skip=0, only=(), order="GRB",
                  max_milliamps=500, quiet=None, clock=time.monotonic,
                  wall_clock=datetime.now):
         self.count = count
         self.skip = skip            # leading pixels kept dark (a level-shifter pixel)
+        self.only = frozenset(only or ())   # if not empty: every other pixel stays dark
         self.driver = driver
         self.scene = merge_scene(SCENE_DEFAULT, scene or {})
         self.max_milliamps = max_milliamps
@@ -247,6 +248,7 @@ class Engine:
             return {
                 "count": self.count,
                 "skip": self.skip,
+                "only": sorted(self.only),
                 "mode": "test" if self.effect else self.mode,
                 "focus": sorted(self.focused),
                 "quiet": self._quiet,
@@ -307,6 +309,8 @@ class Engine:
         return frame, busy
 
     def _render(self, frame):
+        if self.only:
+            frame = [p if i + 1 in self.only else (0.0, 0.0, 0.0) for i, p in enumerate(frame)]
         values = [[round(255 * min(1.0, max(0.0, c)) ** GAMMA) for c in p] for p in frame]
         idle = self.milliamps_idle * (self.count + self.skip)
 

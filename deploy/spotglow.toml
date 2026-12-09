@@ -6,6 +6,8 @@
 count = 30              # LEDs you address, numbered from 1 in wiring order
 skip = 0                # extra LEDs before them, kept dark (1 if the first
                         # LED is only there to lift the signal to 5 V)
+only = []               # if not empty, for example [2, 15, 29]: just these
+                        # LEDs light and all the others stay dark
 order = "GRB"           # colour order of the chip; WS2812B is GRB
 driver = "spi"          # "sim" runs without LEDs
 device = "/dev/spidev0.0"

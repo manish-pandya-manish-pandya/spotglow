@@ -108,6 +108,20 @@ class OutputBytes(unittest.TestCase):
         self.assertEqual(data[:6], bytes(6))
         self.assertEqual(data[6:], b"\xff" * 6)
 
+    def test_only_keeps_other_pixels_dark(self):
+        eng, sim, clock = make(count=4, only=[2, 4],
+                               scene={"rest": {"color": "#ffffff", "level": 1.0}})
+        clock.t += 5
+        frame, _ = eng.tick()
+        data = ws281x.decode(frame)
+        self.assertEqual(data, bytes(3) + b"\xff" * 3 + bytes(3) + b"\xff" * 3)
+        eng.focus([1, 2])
+        clock.t += 5
+        frame, _ = eng.tick()
+        self.assertEqual(ws281x.decode(frame)[:3], bytes(3))
+        self.assertEqual(eng.state()["only"], [2, 4])
+        self.assertEqual(eng.state()["pixels"][0], "#000000")
+
 
 class Limiter(unittest.TestCase):
     def test_limit_holds(self):

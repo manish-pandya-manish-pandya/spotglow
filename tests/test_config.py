@@ -42,6 +42,13 @@ class ConfigTests(unittest.TestCase):
         with self.assertRaises(config.ConfigError, msg=text):
             load_text(text)
 
+    def test_only(self):
+        cfg = load_text('[strip]\ncount = 30\nonly = [2, 15, 29]\n')
+        self.assertEqual(cfg["strip"]["only"], [2, 15, 29])
+        for bad in ("only = 2", "only = [0]", "only = [31]", 'only = ["2"]'):
+            with self.assertRaises(config.ConfigError):
+                load_text("[strip]\ncount = 30\n" + bad + "\n")
+
     def test_unknown_section(self):
         self.rejects("[stripe]\ncount = 3\n")
 

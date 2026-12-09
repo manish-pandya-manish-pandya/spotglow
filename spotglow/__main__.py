@@ -43,7 +43,7 @@ def serve(args):
     strip, server = cfg["strip"], cfg["server"]
     host, port = args.host or server["host"], args.port or server["port"]
     driver = _driver(strip, args.sim, args.show)
-    engine = Engine(strip["count"], driver, cfg["scene"], skip=strip["skip"],
+    engine = Engine(strip["count"], driver, cfg["scene"], skip=strip["skip"], only=strip["only"],
                     order=strip["order"], max_milliamps=strip["max_milliamps"],
                     quiet=cfg["quiet_minutes"])
     from .server import make_server

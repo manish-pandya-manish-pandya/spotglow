@@ -12,6 +12,7 @@ DEFAULTS = {
     "strip": {
         "count": 30,             # LEDs you address (numbered from 1)
         "skip": 0,               # extra LEDs before them, kept dark
+        "only": [],              # if not empty: just these LEDs light, the others stay dark
         "order": "GRB",          # colour order of the LED chip; WS2812B is GRB
         "driver": "spi",         # "spi" for real LEDs, "sim" for none
         "device": "/dev/spidev0.0",
@@ -80,6 +81,10 @@ def check(cfg):
     strip, server, quiet = cfg["strip"], cfg["server"], cfg["quiet"]
     _whole(strip["count"], "strip.count", 1, 3000)
     _whole(strip["skip"], "strip.skip", 0, 64)
+    if not isinstance(strip["only"], list):
+        raise ConfigError("strip.only must be a list of LED numbers, for example [2, 15], got %r" % (strip["only"],))
+    for n in strip["only"]:
+        _whole(n, "strip.only entries", 1, strip["count"])
     _whole(strip["max_milliamps"], "strip.max_milliamps", 50, 60000)
     _whole(server["port"], "server.port", 1, 65535)
     strip["order"] = str(strip["order"]).upper()
