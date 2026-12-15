@@ -193,7 +193,7 @@ These are all the settings in `deploy/spotglow.toml`. Every one is optional. Unk
 | --- | --- | --- |
 | `[strip] count` | `30` | LEDs you address, numbered from 1. |
 | `[strip] skip` | `0` | Extra LEDs before them, kept dark (0 to 64). |
-| `[strip] only` | `[]` | If not empty, for example `[2, 15, 29]`: just these LEDs light, in every mode, and all the others stay dark. Handy while only a few LEDs are in place. |
+| `[strip] only` | `[]` | If not empty, for example `[2, 15, 29]`: just these LEDs take part in the resting glow and in the dimming around a focused LED. The others are dark, but still light when they are put in focus themselves and in the test patterns, so every LED can be checked from the test page. Handy when some places in the chain are empty. |
 | `[strip] order` | `"GRB"` | Colour order of the chip. WS2812B is GRB. |
 | `[strip] driver` | `"spi"` | `"spi"` for real LEDs, `"sim"` for none. |
 | `[strip] device` | `"/dev/spidev0.0"` | The SPI device. |

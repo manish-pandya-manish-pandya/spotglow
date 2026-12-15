@@ -120,7 +120,8 @@ class Engine:
                  wall_clock=datetime.now):
         self.count = count
         self.skip = skip            # leading pixels kept dark (a level-shifter pixel)
-        self.only = frozenset(only or ())   # if not empty: every other pixel stays dark
+        self.only = frozenset(only or ())   # if not empty: the pixels that glow; the others are
+                                            # dark unless they are in focus or a test is running
         self.driver = driver
         self.scene = merge_scene(SCENE_DEFAULT, scene or {})
         self.max_milliamps = max_milliamps
@@ -169,13 +170,17 @@ class Engine:
         n = self.count
         if self.mode == "off":
             return [BLACK] * n
+        # With "only" set, the pixels not named in it take no part in the glow:
+        # they light when they are put in focus (and in the test patterns).
+        glows = [not self.only or i + 1 in self.only for i in range(n)]
         if self.mode == "focus":
             dim = _shade(self.scene["rest"]["color"], self.scene["dim"]["level"])
             hot = _shade(self.scene["focus"]["color"], self.scene["focus"]["level"])
-            return [hot if i + 1 in self.focused else dim for i in range(n)]
+            return [hot if i + 1 in self.focused else dim if glows[i] else BLACK for i in range(n)]
         if self._quiet:
             return [BLACK] * n
-        return [_shade(self.scene["rest"]["color"], self.scene["rest"]["level"])] * n
+        rest = _shade(self.scene["rest"]["color"], self.scene["rest"]["level"])
+        return [rest if g else BLACK for g in glows]
 
     def _retarget(self, now):
         self.src = list(self.cur)
@@ -309,8 +314,6 @@ class Engine:
         return frame, busy
 
     def _render(self, frame):
-        if self.only:
-            frame = [p if i + 1 in self.only else (0.0, 0.0, 0.0) for i, p in enumerate(frame)]
         values = [[round(255 * min(1.0, max(0.0, c)) ** GAMMA) for c in p] for p in frame]
         idle = self.milliamps_idle * (self.count + self.skip)
 

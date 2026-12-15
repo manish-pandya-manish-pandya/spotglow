@@ -115,12 +115,37 @@ class OutputBytes(unittest.TestCase):
         frame, _ = eng.tick()
         data = ws281x.decode(frame)
         self.assertEqual(data, bytes(3) + b"\xff" * 3 + bytes(3) + b"\xff" * 3)
-        eng.focus([1, 2])
-        clock.t += 5
-        frame, _ = eng.tick()
-        self.assertEqual(ws281x.decode(frame)[:3], bytes(3))
         self.assertEqual(eng.state()["only"], [2, 4])
         self.assertEqual(eng.state()["pixels"][0], "#000000")
+
+    def test_only_pixels_outside_it_answer_to_focus(self):
+        eng, sim, clock = make(count=4, only=[2, 4],
+                               scene={"rest": {"color": "#ffffff", "level": 1.0},
+                                      "focus": {"color": "#ffffff", "level": 1.0, "pulse": 0},
+                                      "dim": {"level": 1.0}})
+        eng.focus([1])
+        clock.t += 5
+        frame, _ = eng.tick()
+        data = ws281x.decode(frame)
+        self.assertEqual(data[0:3], b"\xff" * 3)     # 1: in focus, though it never glows
+        self.assertEqual(data[3:6], b"\xff" * 3)     # 2: one of the others, dimmed (here to full)
+        self.assertEqual(data[6:9], bytes(3))        # 3: not in "only" and not in focus
+        self.assertEqual(data[9:12], b"\xff" * 3)    # 4
+        eng.clear()
+        clock.t += 5
+        frame, _ = eng.tick()
+        self.assertEqual(ws281x.decode(frame)[0:3], bytes(3))   # dark again at rest
+
+    def test_only_does_not_hide_the_test_patterns(self):
+        eng, sim, clock = make(count=4, only=[2, 4])
+        clock.t += 5
+        eng.tick()
+        eng.test("rgb")
+        clock.t += 0.5
+        frame, _ = eng.tick()
+        data = ws281x.decode(frame)
+        for i in range(4):                           # every pixel shows the first colour
+            self.assertGreater(max(data[3 * i:3 * i + 3]), 0)
 
 
 class Limiter(unittest.TestCase):

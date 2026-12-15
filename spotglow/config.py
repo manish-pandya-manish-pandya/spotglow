@@ -12,7 +12,7 @@ DEFAULTS = {
     "strip": {
         "count": 30,             # LEDs you address (numbered from 1)
         "skip": 0,               # extra LEDs before them, kept dark
-        "only": [],              # if not empty: just these LEDs light, the others stay dark
+        "only": [],              # if not empty: just these LEDs glow; the others light only in focus or a test
         "order": "GRB",          # colour order of the LED chip; WS2812B is GRB
         "driver": "spi",         # "spi" for real LEDs, "sim" for none
         "device": "/dev/spidev0.0",
